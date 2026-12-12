@@ -1,0 +1,96 @@
+{
+  "tournamentInfo": {
+    "name": "Детская футбольная лига Ставрополя",
+    "venue": "Спорткомплекс «Восток-Арена»",
+    "address": "Ставрополь, ул. Достоевского, 54А (Ленинский район, 11-й микрорайон)",
+    "mapLink": "https://yandex.com/maps/-/CXH1a466",
+    "vkGroupUrl": "https://vk.ru/club184960495"
+  },
+  "leagues": [
+    { "id": "U8", "name": "U8" },
+    { "id": "U10A", "name": "U10A" },
+    { "id": "U10B", "name": "U10B" },
+    { "id": "U12A", "name": "U12A" },
+    { "id": "U12B", "name": "U12B" },
+    { "id": "U14", "name": "U14" }
+  ],
+  "teams": [
+    { "id": "t1", "leagueId": "U8", "name": "Лидер", "city": "Ставрополь" },
+    { "id": "t2", "leagueId": "U8", "name": "Финт", "city": "Черкеск" },
+    { "id": "t3", "leagueId": "U8", "name": "Динамчики", "city": "Ставрополь" },
+    { "id": "t4", "leagueId": "U8", "name": "Веста", "city": "Невинномысск" },
+    { "id": "t5", "leagueId": "U8", "name": "Легион", "city": "Светлоград" },
+    { "id": "t6", "leagueId": "U8", "name": "Газовик", "city": "Рыздвяный" },
+    { "id": "t7", "leagueId": "U8", "name": "Легион 26", "city": "Михайловск" },
+    { "id": "t8", "leagueId": "U8", "name": "Барс", "city": "Черкесск" },
+    { "id": "t9", "leagueId": "U8", "name": "Сахарник", "city": "Изобильный" },
+    { "id": "t10", "leagueId": "U8", "name": "Кожаный мяч 2019", "city": "Ставрополь" }
+  ],
+  "matches": [
+    {
+      "id": 101,
+      "leagueId": "U8",
+      "tour": 100,
+      "date": "2026-11-29",
+      "time": "09:00",
+      "status": "finished",
+      "homeTeamId": "t6",
+      "awayTeamId": "t10",
+      "homeScore": 2,
+      "awayScore": 0,
+      "goals": [
+        { "teamId": "t1", "player": "Иванов Артем", "goals": 1 },
+        { "teamId": "t1", "player": "Петров Максим", "goals": 1 }
+      ],
+      "vkVideoUrl": "https://vk.ru/wall-184960495_302",
+      "vkPhotoUrl": ""
+    },
+    {
+      "id": 102,
+      "leagueId": "U8",
+      "tour": 100,
+      "date": "2026-11-29",
+      "time": "09:30",
+      "status": "finished",
+      "homeTeamId": "t2",
+      "awayTeamId": "t1",
+      "homeScore": 0,
+      "awayScore": 1,
+      "goals": [
+        { "teamId": "t3", "player": "Петров Максим", "goals": 2 }
+      ],
+      "vkVideoUrl": "https://vk.ru/wall-184960495_303",
+      "vkPhotoUrl": ""
+    },
+    {
+      "id": 103,
+      "leagueId": "U8",
+      "tour": 100,
+      "date": "2026-12-11",
+      "time": "10:00",
+      "status": "scheduled",
+      "homeTeamId": "t4",
+      "awayTeamId": "t10",
+      "homeScore": null,
+      "awayScore": null,
+      "goals": [],
+      "vkVideoUrl": "https://vk.ru/wall-184960495_304",
+      "vkPhotoUrl": ""
+    },
+    {
+      "id": 103,
+      "leagueId": "U8",
+      "tour": 100,
+      "date": "2026-12-11",
+      "time": "10:00",
+      "status": "scheduled",
+      "homeTeamId": "t4",
+      "awayTeamId": "t10",
+      "homeScore": null,
+      "awayScore": null,
+      "goals": [],
+      "vkVideoUrl": "https://vk.ru/wall-184960495_304",
+      "vkPhotoUrl": ""
+    }
+  ]
+}
