@@ -1,57 +1,61 @@
-// Глобальные переменные для хранения загруженных данных и текущей лиги
 let appData = null;
 let currentLeagueId = null;
+let currentDateFilter = 'all';
 
-// 1. ЗАПУСК ПРИЛОЖЕНИЯ ПРИ ОТКРЫТИИ СТРАНИЦЫ
+function formatDateRu(isoDate) {
+  if (!isoDate || !isoDate.includes('-')) return isoDate;
+  const p = isoDate.split('-');
+  return `${p[2]}.${p[1]}.${p[0]}`;
+}
+
 async function init() {
   try {
-    // Загружаем файл data.json (добавляем время к адресу, чтобы браузер не кешировал старые данные)
     const response = await fetch('data.json?v=' + Date.now());
     if (!response.ok) throw new Error('Не удалось загрузить data.json');
     appData = await response.json();
 
-    // Устанавливаем название турнира в шапке
     document.getElementById('tournament-title').textContent = appData.tournamentInfo.name;
 
-    // Проверяем, выбирал ли пользователь лигу ранее
     const savedLeague = localStorage.getItem('selectedLeague');
     const leagueExists = appData.leagues.some(l => l.id === savedLeague);
     currentLeagueId = leagueExists ? savedLeague : appData.leagues[0].id;
 
-    // Настраиваем нижнее меню и рисуем все блоки
     setupBottomNav();
+    setupScrollTopButton();
     renderLeagues();
     renderAllContent();
     renderInfo();
-
   } catch (error) {
-    console.error(error);
-    document.getElementById('matches-list').innerHTML = 
-      `<div class="card" style="color:red;">Ошибка загрузки данных: ${error.message}. Проверьте запятые и кавычки в data.json</div>`;
+    document.getElementById('matches-list').innerHTML =
+      `<div class="card" style="color:red;">Ошибка: ${error.message}</div>`;
   }
 }
 
-// 2. ПЕРЕКЛЮЧЕНИЕ НИЖНИХ ВКЛАДОК
 function setupBottomNav() {
   const navButtons = document.querySelectorAll('.nav-btn');
   const sections = document.querySelectorAll('.tab-section');
 
   navButtons.forEach(btn => {
     btn.addEventListener('click', () => {
-      // Убираем активный класс со всех кнопок и секций
       navButtons.forEach(b => b.classList.remove('active'));
       sections.forEach(s => s.classList.remove('active'));
-
-      // Активируем нажатую кнопку и нужный экран
       btn.classList.add('active');
-      const targetId = btn.getAttribute('data-target');
-      document.getElementById(targetId).classList.add('active');
+      document.getElementById(btn.getAttribute('data-target')).classList.add('active');
       window.scrollTo(0, 0);
     });
   });
 }
 
-// 3. ОТРИСОВКА КНОПОК ЛИГ В ШАПКЕ
+function setupScrollTopButton() {
+  const scrollBtn = document.getElementById('scroll-top-btn');
+  window.addEventListener('scroll', () => {
+    scrollBtn.classList.toggle('visible', window.scrollY > 300);
+  });
+  scrollBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+}
+
 function renderLeagues() {
   const container = document.getElementById('leagues-container');
   container.innerHTML = '';
@@ -60,113 +64,133 @@ function renderLeagues() {
     const btn = document.createElement('button');
     btn.className = 'league-btn' + (league.id === currentLeagueId ? ' active' : '');
     btn.textContent = league.name;
-
     btn.addEventListener('click', () => {
       currentLeagueId = league.id;
-      localStorage.setItem('selectedLeague', currentLeagueId); // Запоминаем выбор
-      renderLeagues(); // Обновляем подсветку кнопок
-      renderAllContent(); // Перерисовываем матчи, таблицу и бомбардиров
+      currentDateFilter = 'all';
+      localStorage.setItem('selectedLeague', currentLeagueId);
+      renderLeagues();
+      renderAllContent();
     });
-
     container.appendChild(btn);
   });
 }
 
-// Обновление всех разделов выбранной лиги
 function renderAllContent() {
+  renderDateFilter();
   renderMatches();
   renderTable();
   renderScorers();
 }
 
-// Вспомогательная функция: найти команду по её id
 function getTeam(teamId) {
   return appData.teams.find(t => t.id === teamId) || { name: 'Неизвестно', city: '' };
 }
 
-// 4. ОТРИСОВКА КАРТОЧЕК МАТЧЕЙ
-function renderMatches() {
-  const container = document.getElementById('matches-list');
+function renderDateFilter() {
+  const container = document.getElementById('dates-filter');
   const leagueMatches = appData.matches.filter(m => m.leagueId === currentLeagueId);
+  const uniqueDates = [...new Set(leagueMatches.map(m => m.date))].sort((a, b) => b.localeCompare(a));
 
-  if (leagueMatches.length === 0) {
-    container.innerHTML = '<div class="card placeholder">В этой лиге пока нет добавленных матчей</div>';
+  if (uniqueDates.length < 2) {
+    container.innerHTML = '';
     return;
   }
 
-  // Сортируем матчи: сначала по номеру тура, затем по дате и времени
-  leagueMatches.sort((a, b) => a.tour - b.tour || a.date.localeCompare(b.date) || a.time.localeCompare(b.time));
+  if (currentDateFilter !== 'all' && !uniqueDates.includes(currentDateFilter)) {
+    currentDateFilter = 'all';
+  }
+
+  container.innerHTML = '';
+  const allBtn = document.createElement('button');
+  allBtn.className = 'date-btn' + (currentDateFilter === 'all' ? ' active' : '');
+  allBtn.textContent = 'Все дни';
+  allBtn.addEventListener('click', () => {
+    currentDateFilter = 'all';
+    renderDateFilter();
+    renderMatches();
+  });
+  container.appendChild(allBtn);
+
+  uniqueDates.forEach(dateStr => {
+    const btn = document.createElement('button');
+    btn.className = 'date-btn' + (currentDateFilter === dateStr ? ' active' : '');
+    btn.textContent = formatDateRu(dateStr);
+    btn.addEventListener('click', () => {
+      currentDateFilter = dateStr;
+      renderDateFilter();
+      renderMatches();
+    });
+    container.appendChild(btn);
+  });
+}
+
+function renderMatches() {
+  const container = document.getElementById('matches-list');
+  let leagueMatches = appData.matches.filter(m => m.leagueId === currentLeagueId);
+
+  if (currentDateFilter !== 'all') {
+    leagueMatches = leagueMatches.filter(m => m.date === currentDateFilter);
+  }
+
+  if (leagueMatches.length === 0) {
+    container.innerHTML = '<div class="card placeholder">В этой лиге пока нет матчей</div>';
+    return;
+  }
+
+  leagueMatches.sort((a, b) => b.date.localeCompare(a.date) || a.time.localeCompare(b.time));
 
   let html = '';
-  let currentTour = null;
+  let currentHeaderDate = null;
 
   leagueMatches.forEach(match => {
-    // Выводим заголовок тура при его смене
-    if (match.tour !== currentTour) {
-      currentTour = match.tour;
-      html += `<div class="tour-header">Тур ${currentTour}</div>`;
+    const formattedDate = formatDateRu(match.date);
+    if (formattedDate !== currentHeaderDate) {
+      currentHeaderDate = formattedDate;
+      const tourLabel = match.tour ? ` • Тур ${match.tour}` : '';
+      html += `<div class="tour-header">Игровой день: ${formattedDate}${tourLabel}</div>`;
     }
 
     const home = getTeam(match.homeTeamId);
     const away = getTeam(match.awayTeamId);
     const isFinished = match.status === 'finished';
 
-    // Блок счета или времени начала
     const scoreHtml = isFinished
       ? `<div class="match-score-box">${match.homeScore} : ${match.awayScore}</div>`
       : `<div class="match-score-box scheduled">${match.time}</div>`;
 
-    // Блок авторов голов (если есть)
     let goalsHtml = '';
     if (isFinished && match.goals && match.goals.length > 0) {
-      const scorersText = match.goals.map(g => {
-        const countBadge = g.goals > 1 ? ` (${g.goals})` : '';
-        return `⚽ ${g.player}${countBadge}`;
-      }).join(', ');
+      const scorersText = match.goals.map(g => `⚽ ${g.player}${g.goals > 1 ? ` (${g.goals})` : ''}`).join(', ');
       goalsHtml = `<div class="match-goals">${scorersText}</div>`;
     }
 
-    // Кнопки ВК Видео и Фото (показываем только если ссылки заполнены)
     let buttonsHtml = '';
     if (match.vkVideoUrl || match.vkPhotoUrl) {
       buttonsHtml += '<div class="media-buttons">';
-      if (match.vkVideoUrl) {
-        buttonsHtml += `<a href="${match.vkVideoUrl}" target="_blank" class="btn-media btn-video">▶ Смотреть матч (ВК)</a>`;
-      }
-      if (match.vkPhotoUrl) {
-        buttonsHtml += `<a href="${match.vkPhotoUrl}" target="_blank" class="btn-media btn-photo">📷 Фото</a>`;
-      }
+      if (match.vkVideoUrl) buttonsHtml += `<a href="${match.vkVideoUrl}" target="_blank" class="btn-media btn-video">▶ Смотреть матч (ВК)</a>`;
+      if (match.vkPhotoUrl) buttonsHtml += `<a href="${match.vkPhotoUrl}" target="_blank" class="btn-media btn-photo">📷 Фото</a>`;
       buttonsHtml += '</div>';
     }
 
-    // Собираем карточку матча
     html += `
       <div class="card">
         <div class="match-meta">
-          <span>📅 ${match.date} • ${match.time}</span>
+          <span>📅 ${formattedDate} • ${match.time}</span>
           <span>${isFinished ? 'Завершён' : 'Ожидается'}</span>
         </div>
         <div class="match-teams">
-          <div class="team-box home">
-            <span class="team-name">${home.name}</span>
-            <span class="team-city">${home.city}</span>
-          </div>
+          <div class="team-box home"><span class="team-name">${home.name}</span><span class="team-city">${home.city}</span></div>
           ${scoreHtml}
-          <div class="team-box away">
-            <span class="team-name">${away.name}</span>
-            <span class="team-city">${away.city}</span>
-          </div>
+          <div class="team-box away"><span class="team-name">${away.name}</span><span class="team-city">${away.city}</span></div>
         </div>
         ${goalsHtml}
         ${buttonsHtml}
-      </div>
-    `;
+      </div>`;
   });
 
   container.innerHTML = html;
 }
 
-// 5. АВТОРАСЧЕТ ТУРНИРНОЙ ТАБЛИЦЫ
 function renderTable() {
   const container = document.getElementById('table-container');
   const leagueTeams = appData.teams.filter(t => t.leagueId === currentLeagueId);
@@ -176,175 +200,95 @@ function renderTable() {
     return;
   }
 
-  // Создаем заготовку статистики для каждой команды лиги
   const stats = {};
-  leagueTeams.forEach(team => {
-    stats[team.id] = {
-      name: team.name,
-      city: team.city,
-      played: 0, wins: 0, draws: 0, losses: 0,
-      gf: 0, ga: 0, points: 0
-    };
+  leagueTeams.forEach(t => {
+    stats[t.id] = { name: t.name, city: t.city, played: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0, points: 0 };
   });
 
-  // Проходим по всем завершенным матчам этой лиги и начисляем очки
-  const finishedMatches = appData.matches.filter(m => m.leagueId === currentLeagueId && m.status === 'finished');
-
-  finishedMatches.forEach(m => {
-    const home = stats[m.homeTeamId];
-    const away = stats[m.awayTeamId];
-    if (!home || !away) return;
-
-    home.played++;
-    away.played++;
-    home.gf += m.homeScore;
-    home.ga += m.awayScore;
-    away.gf += m.awayScore;
-    away.ga += m.homeScore;
-
-    if (m.homeScore > m.awayScore) {
-      home.wins++;
-      home.points += 3;
-      away.losses++;
-    } else if (m.homeScore < m.awayScore) {
-      away.wins++;
-      away.points += 3;
-      home.losses++;
-    } else {
-      home.draws++;
-      away.draws++;
-      home.points += 1;
-      away.points += 1;
-    }
+  appData.matches.filter(m => m.leagueId === currentLeagueId && m.status === 'finished').forEach(m => {
+    const h = stats[m.homeTeamId];
+    const a = stats[m.awayTeamId];
+    if (!h || !a) return;
+    h.played++; a.played++;
+    h.gf += m.homeScore; h.ga += m.awayScore;
+    a.gf += m.awayScore; a.ga += m.homeScore;
+    if (m.homeScore > m.awayScore) { h.wins++; h.points += 3; a.losses++; }
+    else if (m.homeScore < m.awayScore) { a.wins++; a.points += 3; h.losses++; }
+    else { h.draws++; a.draws++; h.points += 1; a.points += 1; }
   });
 
-  // Превращаем в массив и сортируем: Очки -> Разница мячей -> Забитые мячи
-  const sortedTable = Object.values(stats).sort((a, b) => {
-    const diffA = a.gf - a.ga;
-    const diffB = b.gf - b.ga;
-    return b.points - a.points || diffB - diffA || b.gf - a.gf;
+  const sorted = Object.values(stats).sort((a, b) => b.points - a.points || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+
+  const table = document.createElement('table');
+  table.className = 'data-table';
+  table.innerHTML = '<thead><tr><th>#</th><th class="col-left">Команда</th><th>И</th><th>В</th><th>Н</th><th>П</th><th>Мячи</th><th>О</th></tr></thead>';
+  const tbody = document.createElement('tbody');
+
+  sorted.forEach((r, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i + 1}</td><td class="col-left"><strong>${r.name}</strong><br><span style="font-size:11px;color:#65676b;">${r.city}</span></td><td>${r.played}</td><td>${r.wins}</td><td>${r.draws}</td><td>${r.losses}</td><td>${r.gf}-${r.ga}</td><td class="points-cell">${r.points}</td>`;
+    tbody.appendChild(tr);
   });
 
-  // Рисуем HTML-таблицу
-  let html = `
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th class="col-left">Команда</th>
-          <th>И</th>
-          <th>В</th>
-          <th>Н</th>
-          <th>П</th>
-          <th>Мячи</th>
-          <th>О</th>
-        </tr>
-      </thead>
-      <tbody>
-  `;
-
-  sortedTable.forEach((row, index) => {
-    html += `
-      <tr>
-        <td>${index + 1}</td>
-        <td class="col-left">
-          <strong>${row.name}</strong><br>
-          <span style="font-size:11px; color:#65676b;">${row.city}</span>
-        </td>
-        <td>${row.played}</td>
-        <td>${row.wins}</td>
-        <td>${row.draws}</td>
-        <td>${row.losses}</td>
-        <td>${row.gf}-${row.ga}</td>
-        <td class="points-cell">${row.points}</td>
-      </tr>
-    `;
-  });
-
-  html += '</tbody></table>';
-  container.innerHTML = html;
+  table.appendChild(tbody);
+  container.innerHTML = '';
+  container.appendChild(table);
 }
 
-// 6. АВТОРАСЧЕТ БОМБАРДИРОВ
 function renderScorers() {
   const container = document.getElementById('scorers-container');
-  const finishedMatches = appData.matches.filter(m => m.leagueId === currentLeagueId && m.status === 'finished');
+  const map = {};
 
-  const scorersMap = {};
-
-  finishedMatches.forEach(match => {
-    if (!match.goals) return;
-    match.goals.forEach(g => {
-      // Уникальный ключ "Имя + ID команды", чтобы не смешать однофамильцев из разных клубов
+  appData.matches.filter(m => m.leagueId === currentLeagueId && m.status === 'finished').forEach(m => {
+    if (!m.goals) return;
+    m.goals.forEach(g => {
       const key = `${g.player}_${g.teamId}`;
-      if (!scorersMap[key]) {
-        const team = getTeam(g.teamId);
-        scorersMap[key] = {
-          player: g.player,
-          teamName: team.name,
-          goals: 0
-        };
-      }
-      scorersMap[key].goals += g.goals;
+      if (!map[key]) map[key] = { player: g.player, teamName: getTeam(g.teamId).name, goals: 0 };
+      map[key].goals += g.goals;
     });
   });
 
-  const sortedScorers = Object.values(scorersMap).sort((a, b) => b.goals - a.goals);
-
-  if (sortedScorers.length === 0) {
-    container.innerHTML = '<p class="placeholder">В этой лиге пока нет данных о забитых мячах</p>';
+  const sorted = Object.values(map).sort((a, b) => b.goals - a.goals);
+  if (sorted.length === 0) {
+    container.innerHTML = '<p class="placeholder">Нет данных о забитых мячах</p>';
     return;
   }
 
-  let html = `
-    <table class="data-table">
-      <thead>
-        <tr>
-          <th>#</th>
-          <th class="col-left">Игрок</th>
-          <th>Голы</th>
-        </tr>
-      </thead>
-      <tbody>
-  `;
+  const table = document.createElement('table');
+  table.className = 'data-table';
+  table.innerHTML = '<thead><tr><th>#</th><th class="col-left">Игрок</th><th>Голы</th></tr></thead>';
+  const tbody = document.createElement('tbody');
 
-  sortedScorers.forEach((s, index) => {
-    html += `
-      <tr>
-        <td>${index + 1}</td>
-        <td class="col-left">
-          <strong>${s.player}</strong><br>
-          <span style="font-size:11px; color:#65676b;">${s.teamName}</span>
-        </td>
-        <td class="points-cell">${s.goals}</td>
-      </tr>
-    `;
+  sorted.forEach((s, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `<td>${i + 1}</td><td class="col-left"><strong>${s.player}</strong><br><span style="font-size:11px;color:#65676b;">${s.teamName}</span></td><td class="points-cell">${s.goals}</td>`;
+    tbody.appendChild(tr);
   });
 
-  html += '</tbody></table>';
-  container.innerHTML = html;
+  table.appendChild(tbody);
+  container.innerHTML = '';
+  container.appendChild(table);
 }
 
-// 7. ЗАПОЛНЕНИЕ ВКЛАДКИ ИНФО
 function renderInfo() {
   const info = appData.tournamentInfo;
   const container = document.getElementById('info-container');
+  container.innerHTML = '';
 
-  container.innerHTML = `
-    <div class="info-item">
-      <div class="info-label">Место проведения игр</div>
-      <div class="info-value">${info.venue}</div>
-      <div style="font-size:14px; margin-bottom:10px;">${info.address}</div>
-      <a href="${info.mapLink}" target="_blank" class="btn-media btn-photo" style="width:100%;">📍 Открыть на Яндекс.Картах</a>
-    </div>
-    <hr style="border:none; border-top:1px solid #f0f2f5; margin:16px 0;">
-    <div class="info-item">
-      <div class="info-label">Официальное сообщество</div>
-      <div class="info-value">Трансляции, видео и фотоотчеты</div>
-      <a href="${info.vkGroupUrl}" target="_blank" class="btn-media btn-video" style="width:100%;">Перейти в группу ВКонтакте</a>
-    </div>
-  `;
+  const block1 = document.createElement('div');
+  block1.className = 'info-item';
+  block1.innerHTML = `<div class="info-label">Место проведения игр</div><div class="info-value">${info.venue}</div><div style="font-size:14px; margin-bottom:10px;">${info.address}</div><a href="${info.mapLink}" target="_blank" class="btn-media btn-photo" style="width:100%;">📍 Открыть на Яндекс.Картах</a>`;
+
+  const hr = document.createElement('hr');
+  hr.style.cssText = 'border:none; border-top:1px solid #f0f2f5; margin:16px 0;';
+
+  const block2 = document.createElement('div');
+  block2.className = 'info-item';
+  block2.innerHTML = `<div class="info-label">Официальное сообщество</div><div class="info-value">Трансляции, видео и фотоотчеты</div><a href="${info.vkGroupUrl}" target="_blank" class="btn-media btn-video" style="width:100%;">Перейти в группу ВКонтакте</a>`;
+
+  container.appendChild(block1);
+  container.appendChild(hr);
+  container.appendChild(block2);
 }
 
-// Запускаем всё после загрузки страницы
 init();

@@ -287,3 +287,65 @@ body {
   font-weight: 600;
   margin-bottom: 8px;
 }
+
+/* --- 7. ФИЛЬТР ИГРОВЫХ ДНЕЙ (ДАТ) --- */
+.dates-bar {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  margin-bottom: 12px;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+.dates-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.date-btn {
+  background-color: #ffffff;
+  color: #4b4f56;
+  border: 1px solid #dcdfe6;
+  border-radius: 16px;
+  padding: 5px 12px;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.date-btn.active {
+  background-color: #1b263b;
+  color: #ffffff;
+  border-color: #1b263b;
+}
+
+/* --- 8. КНОПКА "НАВЕРХ" --- */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 75px;
+  right: 16px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background-color: #1b263b;
+  color: #ffffff;
+  border: none;
+  font-size: 20px;
+  font-weight: bold;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+  cursor: pointer;
+  z-index: 99;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.2s;
+}
+
+.scroll-top-btn.visible {
+  opacity: 0.92;
+  pointer-events: auto;
+}
+
+.scroll-top-btn:active {
+  transform: scale(0.92);
+}

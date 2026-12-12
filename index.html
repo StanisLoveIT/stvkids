@@ -4,7 +4,6 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Турнир «Арена В» — Детский футбол</title>
-  <!-- Подключаем наш файл со стилями -->
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -14,53 +13,41 @@
     <div class="header-top">
       <h1 id="tournament-title">Турнир «Арена В»</h1>
     </div>
-    <!-- Контейнер, куда JS добавит кнопки лиг -->
-    <nav class="leagues-bar" id="leagues-container">
-      <button class="league-btn active">U8</button>
-      <button class="league-btn">U10A</button>
-      <button class="league-btn">U10B</button>
-      <button class="league-btn">U12A</button>
-      <button class="league-btn">U12B</button>
-      <button class="league-btn">U14</button>
-    </nav>
+    <nav class="leagues-bar" id="leagues-container"></nav>
   </header>
 
-  <!-- 2. ОСНОВНОЙ КОНТЕНТ (МЕНЯЕТСЯ ПРИ ПЕРЕКЛЮЧЕНИИ ВКЛАДОК) -->
+  <!-- 2. ОСНОВНОЙ КОНТЕНТ -->
   <main class="app-content">
     
     <!-- Раздел: МАТЧИ -->
     <section id="tab-matches" class="tab-section active">
       <h2 class="section-title">Матчи и результаты</h2>
-      <div id="matches-list" class="cards-list">
-        <div class="card placeholder">Здесь появятся карточки матчей из data.json</div>
-      </div>
+      <div id="dates-filter" class="dates-bar"></div>
+      <div id="matches-list" class="cards-list"></div>
     </section>
 
     <!-- Раздел: ТАБЛИЦА -->
     <section id="tab-table" class="tab-section">
       <h2 class="section-title">Турнирная таблица</h2>
-      <div id="table-container" class="card">
-        <p class="placeholder">Здесь появится автоматическая таблица лиги</p>
-      </div>
+      <div id="table-container" class="card"></div>
     </section>
 
     <!-- Раздел: БОМБАРДИРЫ -->
     <section id="tab-scorers" class="tab-section">
       <h2 class="section-title">Лучшие бомбардиры</h2>
-      <div id="scorers-container" class="card">
-        <p class="placeholder">Здесь появится рейтинг игроков</p>
-      </div>
+      <div id="scorers-container" class="card"></div>
     </section>
 
     <!-- Раздел: ИНФО О ТУРНИРЕ -->
     <section id="tab-info" class="tab-section">
       <h2 class="section-title">Информация о турнире</h2>
-      <div id="info-container" class="card">
-        <p class="placeholder">Адрес Арены В, карта и ссылка на ВК</p>
-      </div>
+      <div id="info-container" class="card"></div>
     </section>
 
   </main>
+
+  <!-- ПЛАВАЮЩАЯ КНОПКА "НАВЕРХ" -->
+  <button id="scroll-top-btn" class="scroll-top-btn" title="Наверх">↑</button>
 
   <!-- 3. НИЖНЕЕ МОБИЛЬНОЕ МЕНЮ -->
   <nav class="bottom-nav">
@@ -82,7 +69,6 @@
     </button>
   </nav>
 
-  <!-- Подключаем скрипт логики (пока он пустой) -->
   <script src="app.js"></script>
 </body>
 </html>
