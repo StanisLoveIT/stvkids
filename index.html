@@ -8,7 +8,6 @@
 </head>
 <body>
 
-  <!-- 1. ВЕРХНЯЯ ШАПКА С ВЫБОРОМ ЛИГИ -->
   <header class="app-header">
     <div class="header-top">
       <h1 id="tournament-title">Турнир «Арена В»</h1>
@@ -16,40 +15,31 @@
     <nav class="leagues-bar" id="leagues-container"></nav>
   </header>
 
-  <!-- 2. ОСНОВНОЙ КОНТЕНТ -->
   <main class="app-content">
-    
-    <!-- Раздел: МАТЧИ -->
     <section id="tab-matches" class="tab-section active">
       <h2 class="section-title">Матчи и результаты</h2>
-      <div id="dates-filter" class="dates-bar"></div>
+      <select id="dates-filter" class="date-select"></select>
       <div id="matches-list" class="cards-list"></div>
     </section>
 
-    <!-- Раздел: ТАБЛИЦА -->
     <section id="tab-table" class="tab-section">
       <h2 class="section-title">Турнирная таблица</h2>
       <div id="table-container" class="card"></div>
     </section>
 
-    <!-- Раздел: БОМБАРДИРЫ -->
     <section id="tab-scorers" class="tab-section">
       <h2 class="section-title">Лучшие бомбардиры</h2>
       <div id="scorers-container" class="card"></div>
     </section>
 
-    <!-- Раздел: ИНФО О ТУРНИРЕ -->
     <section id="tab-info" class="tab-section">
       <h2 class="section-title">Информация о турнире</h2>
       <div id="info-container" class="card"></div>
     </section>
-
   </main>
 
-  <!-- ПЛАВАЮЩАЯ КНОПКА "НАВЕРХ" -->
   <button id="scroll-top-btn" class="scroll-top-btn" title="Наверх">↑</button>
 
-  <!-- 3. НИЖНЕЕ МОБИЛЬНОЕ МЕНЮ -->
   <nav class="bottom-nav">
     <button class="nav-btn active" data-target="tab-matches">
       <span class="nav-icon">⚽</span>

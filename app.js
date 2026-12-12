@@ -87,41 +87,35 @@ function getTeam(teamId) {
 }
 
 function renderDateFilter() {
-  const container = document.getElementById('dates-filter');
+  const select = document.getElementById('dates-filter');
   const leagueMatches = appData.matches.filter(m => m.leagueId === currentLeagueId);
   const uniqueDates = [...new Set(leagueMatches.map(m => m.date))].sort((a, b) => b.localeCompare(a));
 
   if (uniqueDates.length < 2) {
-    container.innerHTML = '';
+    select.style.display = 'none';
     return;
   }
+
+  select.style.display = 'block';
 
   if (currentDateFilter !== 'all' && !uniqueDates.includes(currentDateFilter)) {
     currentDateFilter = 'all';
   }
 
-  container.innerHTML = '';
-  const allBtn = document.createElement('button');
-  allBtn.className = 'date-btn' + (currentDateFilter === 'all' ? ' active' : '');
-  allBtn.textContent = 'Все дни';
-  allBtn.addEventListener('click', () => {
-    currentDateFilter = 'all';
-    renderDateFilter();
-    renderMatches();
-  });
-  container.appendChild(allBtn);
+  select.innerHTML = '<option value="all">📅 Все игровые дни</option>';
 
   uniqueDates.forEach(dateStr => {
-    const btn = document.createElement('button');
-    btn.className = 'date-btn' + (currentDateFilter === dateStr ? ' active' : '');
-    btn.textContent = formatDateRu(dateStr);
-    btn.addEventListener('click', () => {
-      currentDateFilter = dateStr;
-      renderDateFilter();
-      renderMatches();
-    });
-    container.appendChild(btn);
+    const option = document.createElement('option');
+    option.value = dateStr;
+    option.textContent = `Игровой день: ${formatDateRu(dateStr)}`;
+    if (currentDateFilter === dateStr) option.selected = true;
+    select.appendChild(option);
   });
+
+  select.onchange = (e) => {
+    currentDateFilter = e.target.value;
+    renderMatches();
+  };
 }
 
 function renderMatches() {
@@ -190,7 +184,6 @@ function renderMatches() {
 
   container.innerHTML = html;
 }
-
 function renderTable() {
   const container = document.getElementById('table-container');
   const leagueTeams = appData.teams.filter(t => t.leagueId === currentLeagueId);
@@ -284,11 +277,16 @@ function renderInfo() {
 
   const block2 = document.createElement('div');
   block2.className = 'info-item';
-  block2.innerHTML = `<div class="info-label">Официальное сообщество</div><div class="info-value">Трансляции, видео и фотоотчеты</div><a href="${info.vkGroupUrl}" target="_blank" class="btn-media btn-video" style="width:100%;">Перейти в группу ВКонтакте</a>`;
+  block2.innerHTML = `<div class="info-label">Официальные сообщества</div><div class="info-value">Трансляции, видео и фотоотчеты</div><a href="${info.vkGroupUrl}" target="_blank" class="btn-media btn-video" style="width:100%;">Перейти в группу ВКонтакте</a>`;
+
+  if (info.maxGroupUrl) {
+    block2.innerHTML += `<a href="${info.maxGroupUrl}" target="_blank" class="btn-media btn-max" style="width:100%;">Перейти в канал MAX</a>`;
+  }
 
   container.appendChild(block1);
   container.appendChild(hr);
   container.appendChild(block2);
 }
+
 
 init();
