@@ -243,9 +243,24 @@
     {"id":136,"leagueId":"U12A","tour":null,"date":"2026-11-29","time":"17:30","status":"finished","homeTeamId":"t34","awayTeamId":"t32","homeScore":1,"awayScore":2,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_318","vkPhotoUrl":""},
     {"id":137,"leagueId":"U10A","tour":null,"date":"2026-11-29","time":"18:05","status":"finished","homeTeamId":"t18","awayTeamId":"t19","homeScore":2,"awayScore":0,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_319","vkPhotoUrl":""},
     {"id":138,"leagueId":"U12A","tour":null,"date":"2026-11-29","time":"19:05","status":"finished","homeTeamId":"t33","awayTeamId":"t31","homeScore":1,"awayScore":3,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_320","vkPhotoUrl":""},
-    {"id":139,"leagueId":"U10A","tour":null,"date":"2026-11-29","time":"19:35","status":"finished","homeTeamId":"t11","awayTeamId":"t18","homeScore":3,"awayScore":0,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_321","vkPhotoUrl":""}
+    {"id":139,"leagueId":"U10A","tour":null,"date":"2026-11-29","time":"19:35","status":"finished","homeTeamId":"t11","awayTeamId":"t18","homeScore":3,"awayScore":0,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_321","vkPhotoUrl":""},
 
 
+
+    {"id":140,"leagueId":"U10A","tour":null,"date":"2026-12-06","time":"09:00","status":"finished","homeTeamId":"t12","awayTeamId":"t17","homeScore":2,"awayScore":1,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":141,"leagueId":"U12B","tour":null,"date":"2026-12-06","time":"09:30","status":"finished","homeTeamId":"t47","awayTeamId":"t50","homeScore":1,"awayScore":9,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":142,"leagueId":"U10A","tour":null,"date":"2026-12-06","time":"10:00","status":"finished","homeTeamId":"t17","awayTeamId":"t20","homeScore":2,"awayScore":1,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":143,"leagueId":"U12B","tour":null,"date":"2026-12-06","time":"10:30","status":"finished","homeTeamId":"t50","awayTeamId":"t46","homeScore":6,"awayScore":0,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":144,"leagueId":"U10A","tour":null,"date":"2026-12-06","time":"11:00","status":"finished","homeTeamId":"t11","awayTeamId":"t12","homeScore":2,"awayScore":1,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":145,"leagueId":"U12B","tour":null,"date":"2026-12-06","time":"11:30","status":"finished","homeTeamId":"t46","awayTeamId":"t47","homeScore":6,"awayScore":1,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":146,"leagueId":"U10A","tour":null,"date":"2026-12-06","time":"12:00","status":"finished","homeTeamId":"t11","awayTeamId":"t20","homeScore":4,"awayScore":1,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":147,"leagueId":"U10B","tour":null,"date":"2026-12-06","time":"12:30","status":"finished","homeTeamId":"t28","awayTeamId":"t23","homeScore":1,"awayScore":5,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":148,"leagueId":"U14","tour":null,"date":"2026-12-06","time":"13:00","status":"finished","homeTeamId":"t55","awayTeamId":"t59","homeScore":0,"awayScore":0,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":149,"leagueId":"U10B","tour":null,"date":"2026-12-06","time":"13:30","status":"finished","homeTeamId":"t23","awayTeamId":"t22","homeScore":1,"awayScore":0,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":150,"leagueId":"U14","tour":null,"date":"2026-12-06","time":"14:00","status":"finished","homeTeamId":"t59","awayTeamId":"t60","homeScore":6,"awayScore":1,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":151,"leagueId":"U10B","tour":null,"date":"2026-12-06","time":"14:30","status":"finished","homeTeamId":"t30","awayTeamId":"t28","homeScore":0,"awayScore":2,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":152,"leagueId":"U14","tour":null,"date":"2026-12-06","time":"15:00","status":"finished","homeTeamId":"t59","awayTeamId":"t57","homeScore":1,"awayScore":5,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
+    {"id":153,"leagueId":"U10B","tour":null,"date":"2026-12-06","time":"15:30","status":"finished","homeTeamId":"t30","awayTeamId":"t22","homeScore":0,"awayScore":2,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""}
 
     ]
 }
