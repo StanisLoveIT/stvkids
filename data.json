@@ -260,7 +260,11 @@
     {"id":150,"leagueId":"U14","tour":null,"date":"2026-12-06","time":"14:00","status":"finished","homeTeamId":"t59","awayTeamId":"t60","homeScore":6,"awayScore":1,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
     {"id":151,"leagueId":"U10B","tour":null,"date":"2026-12-06","time":"14:30","status":"finished","homeTeamId":"t30","awayTeamId":"t28","homeScore":0,"awayScore":2,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
     {"id":152,"leagueId":"U14","tour":null,"date":"2026-12-06","time":"15:00","status":"finished","homeTeamId":"t59","awayTeamId":"t57","homeScore":1,"awayScore":5,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""},
-    {"id":153,"leagueId":"U10B","tour":null,"date":"2026-12-06","time":"15:30","status":"finished","homeTeamId":"t30","awayTeamId":"t22","homeScore":0,"awayScore":2,"goals":[],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""}
+    {"id":153,"leagueId":"U10B","tour":null,"date":"2026-12-06","time":"15:30","status":"finished","homeTeamId":"t30","awayTeamId":"t22","homeScore":0,"awayScore":2,"goals":[
+      { "teamId": "t1", "player": "Янаков Николай", "goals": 10}, { "teamId": "t2", "player": "Гапов Шамиль", "goals": 10}, { "teamId": "t4", "player": "Курбанов Сергёй", "goals": 6}, { "teamId": "t4", "player": "Задорожный Богдан", "goals": 5}, { "teamId": "t", "player": "", "goals": 1},
+      { "teamId": "t9", "player": "Даниленко Тимофей", "goals": 5}, { "teamId": "t3", "player": "Пак Богдан", "goals": 5}, { "teamId": "t3", "player": "Скоромных Макар", "goals": 4}, { "teamId": "t8", "player": "Лиев Умар", "goals": 4}, { "teamId": "t3", "player": "Гайворонский Георгий", "goals": 3},
+      { "teamId": "t6", "player": "Палюнин Дмитрий", "goals": 3}
+    ],"vkVideoUrl":"https://vk.ru/wall-184960495_358","vkPhotoUrl":""}
 
     ]
 }
