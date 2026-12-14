@@ -195,10 +195,12 @@ function renderTable() {
 
   const stats = {};
   leagueTeams.forEach(t => {
-    stats[t.id] = { name: t.name, city: t.city, played: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0, points: 0 };
+    stats[t.id] = { id: t.id, name: t.name, city: t.city, played: 0, wins: 0, draws: 0, losses: 0, gf: 0, ga: 0, points: 0 };
   });
 
-  appData.matches.filter(m => m.leagueId === currentLeagueId && m.status === 'finished').forEach(m => {
+  const finishedMatches = appData.matches.filter(m => m.leagueId === currentLeagueId && m.status === 'finished');
+
+  finishedMatches.forEach(m => {
     const h = stats[m.homeTeamId];
     const a = stats[m.awayTeamId];
     if (!h || !a) return;
@@ -210,7 +212,38 @@ function renderTable() {
     else { h.draws++; a.draws++; h.points += 1; a.points += 1; }
   });
 
-  const sorted = Object.values(stats).sort((a, b) => b.points - a.points || (b.gf - b.ga) - (a.gf - a.ga) || b.gf - a.gf);
+  // Считаем мини-таблицу личных встреч для команд с одинаковыми очками
+  const getH2H = (teamA, teamB) => {
+    const tiedIds = new Set(Object.values(stats).filter(t => t.points === teamA.points).map(t => t.id));
+    if (tiedIds.size < 2) return 0;
+
+    const h2h = {};
+    tiedIds.forEach(id => { h2h[id] = { pts: 0, gf: 0, ga: 0 }; });
+
+    finishedMatches.forEach(m => {
+      if (tiedIds.has(m.homeTeamId) && tiedIds.has(m.awayTeamId)) {
+        h2h[m.homeTeamId].gf += m.homeScore;
+        h2h[m.homeTeamId].ga += m.awayScore;
+        h2h[m.awayTeamId].gf += m.awayScore;
+        h2h[m.awayTeamId].ga += m.homeScore;
+        if (m.homeScore > m.awayScore) h2h[m.homeTeamId].pts += 3;
+        else if (m.homeScore < m.awayScore) h2h[m.awayTeamId].pts += 3;
+        else { h2h[m.homeTeamId].pts += 1; h2h[m.awayTeamId].pts += 1; }
+      }
+    });
+
+    const a = h2h[teamA.id];
+    const b = h2h[teamB.id];
+    return (b.pts - a.pts) || ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf);
+  };
+
+  // Сортировка: 1. Очки -> 2. Личные встречи -> 3. Общая разница мячей -> 4. Общие забитые мячи
+  const sorted = Object.values(stats).sort((a, b) => {
+    if (b.points !== a.points) return b.points - a.points;
+    const h2hDiff = getH2H(a, b);
+    if (h2hDiff !== 0) return h2hDiff;
+    return ((b.gf - b.ga) - (a.gf - a.ga)) || (b.gf - a.gf);
+  });
 
   const table = document.createElement('table');
   table.className = 'data-table';
@@ -227,6 +260,7 @@ function renderTable() {
   container.innerHTML = '';
   container.appendChild(table);
 }
+
 
 function renderScorers() {
   const container = document.getElementById('scorers-container');
