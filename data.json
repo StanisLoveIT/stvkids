@@ -83,7 +83,7 @@
     { "id": 3, "leagueId": "U8", "tour": null, "date": "2026-10-26", "time": "10:00", "status": "finished", "homeTeamId": "t8", "awayTeamId": "t5", "homeScore": 2, "awayScore": 1, "goals": [
         { "teamId": "t1", "player": "Янаков Николай", "goals": 10}, 
         { "teamId": "t2", "player": "Гапов Шамиль", "goals": 10},
-        { "teamId": "t4", "player": "Курбанов Сергёй", "goals": 6}, 
+        { "teamId": "t4", "player": "Курбанов Сергей", "goals": 6}, 
         { "teamId": "t4", "player": "Задорожный Богдан", "goals": 5}, 
         { "teamId": "t9", "player": "Даниленко Тимофей", "goals": 5}, 
         { "teamId": "t3", "player": "Пак Богдан", "goals": 5},
@@ -103,14 +103,14 @@
         { "teamId": "t11", "player": "Ирлык Максим", "goals": 3},
         { "teamId": "t11", "player": "Алиев Али", "goals": 2},
         { "teamId": "t14", "player": "Плюснин Матвей", "goals": 3},
-        { "teamId": "t14", "player": "Попов Тимур", "goals": 2}
+        { "teamId": "t14", "player": "Попов Тимур", "goals": 3}
       ], "vkVideoUrl": "https://vk.ru/wall-184960495_74", "vkPhotoUrl": "" },
 
     { "id": 5, "leagueId": "U10A", "tour": null, "date": "2026-10-26", "time": "10:00", "status": "finished", "homeTeamId": "t16", "awayTeamId": "t14", "homeScore": 0, "awayScore": 0, "goals": [], "vkVideoUrl": "https://vk.ru/wall-184960495_76", "vkPhotoUrl": "" },
     { "id": 6, "leagueId": "U10A", "tour": null, "date": "2026-10-26", "time": "10:00", "status": "finished", "homeTeamId": "t14", "awayTeamId": "t18", "homeScore": 3, "awayScore": 0, "goals": [], "vkVideoUrl": "https://vk.ru/wall-184960495_78", "vkPhotoUrl": "" },
     { "id": 7, "leagueId": "U10B", "tour": null, "date": "2026-10-26", "time": "10:00", "status": "finished", "homeTeamId": "t22", "awayTeamId": "t24", "homeScore": 2, "awayScore": 1, "goals": [
         { "teamId": "t22", "player": "Сафонов Матвей", "goals": 9},
-        { "teamId": "t21", "player": "Гасанбеков Ренат", "goals": 7},
+        { "teamId": "t21", "player": "Гасанбеков Ринат", "goals": 7},
         { "teamId": "t24", "player": "Галяндин Антон", "goals": 3},
         { "teamId": "t26", "player": "Узденов Радмир", "goals": 8}, 
         { "teamId": "t25", "player": "Василенко Владимир", "goals": 6},
@@ -134,13 +134,11 @@
         { "teamId": "t48", "player": "Черноус Валерия", "goals": 4},
         { "teamId": "t44", "player": "Мехтиев Амир", "goals": 6},
         { "teamId": "t43", "player": "Асманов Артём", "goals": 4},
-        { "teamId": "t43", "player": "Головатов Илья", "goals": 2},
         { "teamId": "t41", "player": "Ушаков Артём", "goals": 11},
         { "teamId": "t41", "player": "Чикатуев Муса", "goals": 4},
         { "teamId": "t42", "player": "Головин Матвей", "goals": 7},
         { "teamId": "t41", "player": "Лиев Экрем", "goals": 3},
-        { "teamId": "t41", "player": "Псеунов Амир", "goals": 3},
-        { "teamId": "t41", "player": "Биджев Али", "goals": 2}
+        { "teamId": "t41", "player": "Псеунов Амир", "goals": 3}
       ], "vkVideoUrl": "", "vkPhotoUrl": "" },
 
     { "id": 14, "leagueId": "U12B", "tour": null, "date": "2026-10-26", "time": "10:00", "status": "finished", "homeTeamId": "t44", "awayTeamId": "t41", "homeScore": 2, "awayScore": 2, "goals": [], "vkVideoUrl": "", "vkPhotoUrl": "" },
@@ -155,10 +153,8 @@
         { "teamId": "t53", "player": "Доценко Владислав", "goals": 6},
         { "teamId": "t53", "player": "Емельянов Матвей", "goals": 4},
         { "teamId": "t56", "player": "Волков Семён", "goals": 7},
-        { "teamId": "t53", "player": "Нидченко Виктор", "goals": 4},
         { "teamId": "t57", "player": "Осипов Александр", "goals": 6},
-        { "teamId": "t51", "player": "Кончаков Максим", "goals": 4},
-        { "teamId": "t53", "player": "Калустов Александр", "goals": 3}
+        { "teamId": "t51", "player": "Кончаков Максим", "goals": 4}
       ], "vkVideoUrl": "https://vk.ru/wall-184960495_68", "vkPhotoUrl": "" },
 
     { "id": 17, "leagueId": "U14", "tour": null, "date": "2026-10-26", "time": "10:00", "status": "finished", "homeTeamId": "t58", "awayTeamId": "t53", "homeScore": 0, "awayScore": 9, "goals": [], "vkVideoUrl": "https://vk.ru/wall-184960495_70", "vkPhotoUrl": "" },
@@ -172,7 +168,7 @@
         { "teamId": "t31", "player": "Дедов Макар", "goals": 4},
         { "teamId": "t35", "player": "Сулаев Сергей", "goals": 3},
         { "teamId": "t36", "player": "Чахчахов Шота", "goals": 2},
-        { "teamId": "34", "player": "Эльгайтаров Эмир", "goals": 4},
+        { "teamId": "t34", "player": "Эльгайтаров Эмир", "goals": 4},
         { "teamId": "t38", "player": "Беликов Егор", "goals": 3},
         { "teamId": "t34", "player": "Дерев Дэвид", "goals": 1},
         { "teamId": "t36", "player": "Биджев Дамир", "goals": 2}
