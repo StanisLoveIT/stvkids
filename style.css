@@ -327,3 +327,9 @@ body {
   color: #ffffff;
   margin-top: 8px;
 }
+
+/* Временное скрытие персональных данных (фамилий игроков) */
+.nav-btn[data-target="tab-scorers"],
+.match-goals {
+  display: none !important;
+}
