@@ -1,0 +1,88 @@
+<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+  <defs>
+    <!-- Градиент синего покрытия зала -->
+    <radialGradient id="courtBg" cx="50%" cy="55%" r="65%">
+      <stop offset="0%" stop-color="#1982d8"/>
+      <stop offset="65%" stop-color="#0b55a8"/>
+      <stop offset="100%" stop-color="#063473"/>
+    </radialGradient>
+    <!-- Градиент объёма мяча -->
+    <radialGradient id="ballGrad" cx="38%" cy="32%" r="65%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="75%" stop-color="#e5e9f0"/>
+      <stop offset="100%" stop-color="#a8b4c4"/>
+    </radialGradient>
+    <!-- Тень под текстом и мячом -->
+    <filter id="dropShadow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#031b42" flood-opacity="0.85"/>
+    </filter>
+    <filter id="ballShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#021433" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- Фон -->
+  <rect width="512" height="512" fill="url(#courtBg)"/>
+
+  <!-- Разметка мини-футбольного поля -->
+  <g stroke="#a8d8ff" stroke-width="5" fill="none" opacity="0.65">
+    <!-- Дуга штрафной сверху -->
+    <path d="M 85 0 A 185 115 0 0 0 427 0"/>
+    <!-- Центральная линия -->
+    <line x1="0" y1="275" x2="512" y2="275"/>
+    <!-- Центральный круг -->
+    <ellipse cx="256" cy="275" rx="145" ry="78"/>
+    <!-- Пунктирная линия ниже -->
+    <line x1="0" y1="348" x2="512" y2="348" stroke-dasharray="36 22"/>
+  </g>
+
+  <!-- Надпись сверху в 2 строки для идеальной читаемости на мелкой иконке -->
+  <g filter="url(#dropShadow)" font-family="'Arial Narrow', 'Roboto Condensed', Arial, sans-serif" font-weight="900" fill="#ffffff" text-anchor="middle">
+    <text x="256" y="68" font-size="44" letter-spacing="1.5">ДЕТСКАЯ</text>
+    <text x="256" y="114" font-size="44" letter-spacing="1.5">ФУТБОЛЬНАЯ ЛИГА</text>
+  </g>
+
+  <!-- Классический футбольный мяч по центру -->
+  <g transform="translate(256, 305)" filter="url(#ballShadow)">
+    <!-- Основа мяча -->
+    <circle cx="0" cy="0" r="142" fill="url(#ballGrad)" stroke="#111827" stroke-width="6"/>
+    
+    <!-- Швы между панелями -->
+    <g stroke="#1f2937" stroke-width="4.5" fill="none" stroke-linecap="round">
+      <line x1="0" y1="-44" x2="0" y2="-92"/>
+      <line x1="42" y1="-14" x2="88" y2="-29"/>
+      <line x1="26" y1="36" x2="55" y2="75"/>
+      <line x1="-26" y1="36" x2="-55" y2="75"/>
+      <line x1="-42" y1="-14" x2="-88" y2="-29"/>
+      <!-- Боковые швы -->
+      <line x1="88" y1="-29" x2="128" y2="-56"/>
+      <line x1="88" y1="-29" x2="112" y2="18"/>
+      <line x1="55" y1="75" x2="112" y2="18"/>
+      <line x1="55" y1="75" x2="72" y2="122"/>
+      <line x1="55" y1="75" x2="0" y2="112"/>
+      <line x1="-55" y1="75" x2="0" y2="112"/>
+      <line x1="-55" y1="75" x2="-72" y2="122"/>
+      <line x1="-55" y1="75" x2="-112" y2="18"/>
+      <line x1="-88" y1="-29" x2="-112" y2="18"/>
+      <line x1="-88" y1="-29" x2="-128" y2="-56"/>
+      <line x1="0" y1="-92" x2="48" y2="-126"/>
+      <line x1="0" y1="-92" x2="-48" y2="-126"/>
+    </g>
+
+    <!-- Чёрные пятиугольники -->
+    <g fill="#111827">
+      <!-- Центральный пятиугольник -->
+      <polygon points="0,-46 44,-14 27,37 -27,37 -44,-14"/>
+      <!-- Верхний -->
+      <polygon points="0,-92 48,-126 24,-140 -24,-140 -48,-126"/>
+      <!-- Правый верхний -->
+      <polygon points="88,-29 128,-56 141,-18 138,14 112,18"/>
+      <!-- Левый верхний -->
+      <polygon points="-88,-29 -128,-56 -141,-18 -138,14 -112,18"/>
+      <!-- Правый нижний -->
+      <polygon points="55,75 96,101 72,122 32,138 18,112"/>
+      <!-- Левый нижний -->
+      <polygon points="-55,75 -96,101 -72,122 -32,138 -18,112"/>
+    </g>
+  </g>
+</svg>

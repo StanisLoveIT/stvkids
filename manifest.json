@@ -1,0 +1,17 @@
+{
+  "name": "Детская футбольная лига Ставрополя",
+  "short_name": "ДФЛ Ставрополя",
+  "description": "Расписание матчей, результаты и турнирные таблицы ДФЛ Ставрополя",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f0f2f5",
+  "theme_color": "#0b55a8",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
